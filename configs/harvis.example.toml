@@ -1,0 +1,55 @@
+# HARVIS Configuration Example
+# Copy this file to ~/.config/harvis/config.toml and customize to your liking.
+
+[daemon]
+port      = 19790                  # Non-conflicting custom port
+log_level = "info"                 # debug | info | warn | error
+
+# ==============================================================================
+# LLM BRAIN CONFIGURATION (FLEXIBLE & CUSTOMIZABLE)
+# Supported providers out-of-the-box:
+#   - "groq"       (Groq Cloud API)
+#   - "openai"     (OpenAI, Together, DeepSeek, Fireworks, vLLM, etc.)
+#   - "ollama"     (Local Ollama instance)
+#   - "openrouter" (OpenRouter.ai API)
+#   - "custom"     (Any local/remote OpenAI-compatible API endpoint)
+# ==============================================================================
+
+[llm]
+provider        = "groq"                           # groq | openai | ollama | openrouter | custom
+api_key         = ""                               # Or set HARVIS_LLM_API_KEY env var
+model           = "llama-3.3-70b-versatile"
+max_tokens      = 4096
+temperature     = 0.3
+timeout_seconds = 120
+
+# Custom Base URL (Required for "custom", optional override for others)
+# Examples:
+#   LM Studio / LocalAI: "http://localhost:1234/v1"
+#   Ollama Local:        "http://localhost:11434/v1"
+#   OpenRouter:          "https://openrouter.ai/api/v1"
+#   vLLM Server:         "http://192.168.1.100:8000/v1"
+# base_url = "http://localhost:1234/v1"
+
+# Custom HTTP Headers (Optional — useful for OpenRouter, custom proxy auth, etc.)
+[llm.custom_headers]
+# "HTTP-Referer" = "https://github.com/dean/harvis-linux"
+# "X-Title"      = "HARVIS Linux Desktop"
+# "X-Custom-Auth" = "secret-token"
+
+# System Prompt Override (Optional — leave empty to use default HARVIS prompt)
+# system_prompt = "You are a custom AI assistant..."
+
+[voice]
+enabled     = true
+wake_word   = "hey harvis"
+model_path  = "./models/vosk-model-small-en-us-0.15"
+tts_engine  = "espeak-ng"                   # espeak-ng | piper
+sample_rate = 16000
+
+[perception]
+display_server          = "x11"            # x11 | wayland
+screenshot_max_width    = 1024
+atspi_enabled           = true
+atspi_depth_limit       = 5
+atspi_cache_duration_ms = 500

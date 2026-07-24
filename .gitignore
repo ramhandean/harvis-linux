@@ -1,0 +1,26 @@
+# Binaries and build artifacts
+bin/
+*.exe
+*.exe?
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Environment & secret files
+.env
+.env.*
+
+# Node / Web UI dependencies & build
+node_modules/
+ui/node_modules/
+ui/build/
+ui/.svelte-kit/
+ui/src-tauri/target/
+
+# System / IDE
+.DS_Store
+.vscode/
+*.swp
+*.log

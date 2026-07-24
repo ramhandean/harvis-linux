@@ -1,0 +1,15 @@
+[Unit]
+Description=HARVIS AI Desktop Assistant Daemon
+After=graphical-session.target pulseaudio.service
+Wants=pulseaudio.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/harvis-daemon --config %h/.config/harvis/config.toml
+Restart=on-failure
+RestartSec=5
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+
+[Install]
+WantedBy=default.target
